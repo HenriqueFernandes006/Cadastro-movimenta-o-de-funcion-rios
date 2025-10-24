@@ -1,0 +1,56 @@
+# Lista que vai armazenar os funcionários
+funcionarios = []
+
+# Função para criar a lista de funcionários (reinicia a lista)
+def criar_lista():
+    global funcionarios
+    funcionarios = []
+    print("Lista de funcionários criada.")
+
+# Função para adicionar um funcionário
+def adicionar_funcionario(nome, cargo, salario):
+    funcionario = {
+        'nome': nome,
+        'cargo': cargo,
+        'salario': salario
+    }
+    funcionarios.append(funcionario)
+    print(f"Funcionário {nome} adicionado com sucesso!")
+
+# Função para listar todos os funcionários
+def listar_funcionarios():
+    if not funcionarios:
+        print("Nenhum funcionário cadastrado.")
+    else:
+        print("Lista de Funcionários:")
+        for f in funcionarios:
+            print(f"Nome: {f['nome']}, Cargo: {f['cargo']}, Salário: R${f['salario']:.2f}")
+
+# Função para buscar funcionário por nome
+def buscar_funcionario(nome):
+    encontrados = [f for f in funcionarios if f['nome'].lower() == nome.lower()]
+    if not encontrados:
+        print(f"Nenhum funcionário encontrado com o nome '{nome}'.")
+    else:
+        print("Funcionário(s) encontrado(s):")
+        for f in encontrados:
+            print(f"Nome: {f['nome']}, Cargo: {f['cargo']}, Salário: R${f['salario']:.2f}")
+
+# Função para calcular média salarial
+def media_salarial():
+    if not funcionarios:
+        print("Nenhum funcionário cadastrado.")
+    else:
+        total = sum(f['salario'] for f in funcionarios)
+        media = total / len(funcionarios)
+        print(f"Média salarial: R${media:.2f}")
+
+# --- Exemplo de uso ---
+criar_lista()
+adicionar_funcionario("Pedro", "Desenvolvedor", 5000)
+adicionar_funcionario("Bruno", "Analista", 7000)
+adicionar_funcionario("Cauã", "Gerente", 9000)
+
+listar_funcionarios()
+buscar_funcionario("Bruno")
+media_salarial()
